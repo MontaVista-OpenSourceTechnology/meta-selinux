@@ -5,6 +5,7 @@ Before=sysinit.target
 
 [Service]
 Type=oneshot
+RemainAfterExit=yes
 ExecStart=/usr/bin/selinux-labeldev.sh
 
 [Install]
