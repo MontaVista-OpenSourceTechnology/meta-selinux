@@ -21,6 +21,6 @@ RDEPENDS:${PN} = "\
 	policycoreutils-setfiles \
 	selinux-autorelabel \
 	${@bb.utils.contains('DISTRO_FEATURES', 'sysvinit', 'selinux-init', '', d)} \
-	selinux-labeldev \
+	${@bb.utils.contains('DISTRO_FEATURES', 'sysvinit', 'selinux-labeldev', '', d)} \
 	refpolicy \
 "
