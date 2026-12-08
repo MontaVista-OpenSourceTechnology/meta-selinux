@@ -75,6 +75,15 @@ SRC_URI += " \
         file://0057-policy-modules-system-systemd-make-_systemd_t-MLS-tr.patch \
         file://0058-policy-modules-system-logging-make-syslogd_runtime_t.patch \
         file://0059-unconfined-allow-perf-event-access-for-unconfined-do.patch \
+        file://0060-wayland-Add-wayland_stream_connect-interface.patch \
+        file://0061-wayland-Label-sockets-under-run-with-wayland_runtime.patch \
+        file://0062-docker-Add-tunable-gated-optional-policy-for-dockerd.patch \
+        file://0063-xdg-Add-interface-for-mounting-on-Downloads-director.patch \
+        file://0064-docker-Add-tunable-for-mounting-on-XDG-Downloads-dir.patch \
+        file://0065-container-Allow-access-to-etc-cdi-for-CDI-configurat.patch \
+        file://0066-container-Label-run-cdi-as-container_runtime_t.patch \
+        file://0067-docker-allow-dockerd-to-connect-to-pipewire.patch \
+        file://0068-pipewire-add-policy-for-PipeWire-multimedia-daemon.patch \
         "
 
 S = "${UNPACKDIR}/refpolicy"
