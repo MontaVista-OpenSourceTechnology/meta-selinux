@@ -84,6 +84,8 @@ SRC_URI += " \
         file://0066-container-Label-run-cdi-as-container_runtime_t.patch \
         file://0067-docker-allow-dockerd-to-connect-to-pipewire.patch \
         file://0068-pipewire-add-policy-for-PipeWire-multimedia-daemon.patch \
+        file://0008-policy-modules-services-virt-add-swtpm-support.patch \
+        file://0009-policy-modules-services-virt-mount-namespace-cleanup.patch \
         "
 
 S = "${UNPACKDIR}/refpolicy"

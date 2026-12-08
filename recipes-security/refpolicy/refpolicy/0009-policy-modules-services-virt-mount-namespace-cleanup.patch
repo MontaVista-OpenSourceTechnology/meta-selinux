@@ -1,0 +1,58 @@
+From f0a5bd3b3998cef71dfbed94af08f57c3928371e Mon Sep 17 00:00:00 2001
+From: Niranjan Reddy Mekala <nirameka@qti.qualcomm.com>
+Date: Wed, 18 Nov 2026 15:51:38 -0800
+Subject: [PATCH 2/2] virt: allow libvirt to unmount /dev in QEMU namespaces
+
+Libvirt creates a private mount namespace while setting up a
+QEMU domain. The namespace initially contains the inherited
+/dev mount tree.
+
+During namespace setup, qemuDomainUnshareNamespace() preserves
+mounts below /dev and explicitly detaches the inherited /dev
+mount with:
+
+  umount2("/dev", MNT_DETACH)
+
+SELinux denies this operation for virtd_t when /dev is labeled
+device_t:
+
+  avc: denied { unmount } for comm="rpc-libvirtd"
+  scontext=system_u:system_r:virtd_t:s0
+  tcontext=system_u:object_r:device_t:s0
+  tclass=filesystem
+
+Allow virtd_t to unmount the device filesystem using the
+existing dev_unmount_fs() interface.
+
+Validated on AArch64 with a Windows 11 IoT guest. The loaded
+policy was verified to grant device_t filesystem unmount
+access to virtd_t without granting tmpfs_t, hugetlbfs_t, or
+devpts_t filesystem unmount access.
+
+VM start/destroy/start cycles completed successfully in both
+permissive and enforcing modes. No additional filesystem
+unmount AVCs were observed, and no stale mounts remained under
+/run/libvirt/qemu.
+
+Upstream-Status: Backport [https://github.com/SELinuxProject/refpolicy/commit/4643998d0c60999be10dbc626aa780ba60d60c25]
+Signed-off-by: Niranjan Reddy Mekala <nirameka@qti.qualcomm.com>
+(cherry picked from commit 4643998d0c60999be10dbc626aa780ba60d60c25)
+---
+ policy/modules/services/virt.te | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/policy/modules/services/virt.te b/policy/modules/services/virt.te
+index e0eb28fd1..e9dc0bf6c 100644
+--- a/policy/modules/services/virt.te
++++ b/policy/modules/services/virt.te
+@@ -640,6 +640,7 @@ dev_relabel_generic_usb_dev(virtd_t)
+ dev_relabel_all_dev_nodes(virtd_t)
+ dev_relabel_generic_symlinks(virtd_t)
+ dev_mounton(virtd_t)
++dev_unmount_fs(virtd_t)
+ 
+ domain_use_interactive_fds(virtd_t)
+ domain_read_all_domains_state(virtd_t)
+-- 
+2.43.0
+
