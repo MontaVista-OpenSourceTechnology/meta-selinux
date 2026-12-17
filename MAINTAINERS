@@ -32,7 +32,7 @@ Q:	https://patchwork.yoctoproject.org/project/yocto/
 S:	Maintained
 F:	conf
 F:	classes
-F:	dynamic-layers
+F:	dynamic-recipes
 F:	recipes-*
 
 COMMON
