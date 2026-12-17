@@ -75,7 +75,7 @@ POLICYCOREUTILS_PACKAGES = "\
     ${PN}-unsetfiles \
 "
 PACKAGES =+ "${POLICYCOREUTILS_PACKAGES}"
-ALLOW_EMPTY:${PN} = "1"
+ALLOW_EMPTY:${PN} = True
 RDEPENDS:${PN} += "${POLICYCOREUTILS_PACKAGES}"
 
 FILES:${PN}-fixfiles = "${base_sbindir}/fixfiles"

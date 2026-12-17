@@ -71,9 +71,9 @@ INIT_MANAGER = "systemd"
 Enable labeling on first boot
 ----------------------------
 By default, the system will label selinux contexts during build. To enable
-labeling on first boot. Set FIRST_BOOT_RELABEL to 1 in local.conf:
+labeling on first boot. Set FIRST_BOOT_RELABEL to True in local.conf:
 
-FIRST_BOOT_RELABEL = "1"
+FIRST_BOOT_RELABEL = True
 
 
 Starting up the system

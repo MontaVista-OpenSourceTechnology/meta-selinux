@@ -6,7 +6,7 @@ PACKAGES = "\
 	${PN} \
 "
 
-ALLOW_EMPTY:${PN} = "1"
+ALLOW_EMPTY:${PN} = True
 
 RDEPENDS:${PN} = "\
 	coreutils \

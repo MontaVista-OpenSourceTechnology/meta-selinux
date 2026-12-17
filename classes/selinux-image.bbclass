@@ -1,5 +1,5 @@
 selinux_set_labels() {
-    if ${@oe.utils.vartrue('FIRST_BOOT_RELABEL', 'true', 'false', d)}; then
+    if ${@'true' if d.getBool('FIRST_BOOT_RELABEL') else 'false'}; then
 	bbnote "Forcing first boot relabel"
 	echo "# first boot relabelling" > ${IMAGE_ROOTFS}/.autorelabel
     elif [ -f ${IMAGE_ROOTFS}/${sysconfdir}/selinux/config ]; then
@@ -22,7 +22,7 @@ python selinux_setlabels_handler() {
 
     d.prependVar('IMAGE_PREPROCESS_COMMAND', ' selinux_set_labels ')
 
-    if not d.getVar('FIRST_BOOT_RELABEL') == '1':
+    if not d.getBool('FIRST_BOOT_RELABEL'):
         d.appendVarFlag('do_image', 'depends', ' policycoreutils-native:do_populate_sysroot')
 }
 
