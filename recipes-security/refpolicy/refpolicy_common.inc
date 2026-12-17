@@ -254,7 +254,7 @@ args = -q -c \$@ \$<
 [end]
 [sefcontext_compile]
 path = ${STAGING_DIR_NATIVE}${sbindir_native}/sefcontext_compile
-args = \$@
+args = -r \$@
 [end]
 
 policy-version = ${POLICY_VERSION}
