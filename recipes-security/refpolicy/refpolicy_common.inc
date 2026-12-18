@@ -93,9 +93,7 @@ FILES:${PN}-dev =+ " \
     ${sysconfdir}/selinux/sepolgen.conf \
     "
 
-EXTRANATIVEPATH += "bzip2-native"
-
-DEPENDS = "bzip2-replacement-native checkpolicy-native policycoreutils-native semodule-utils-native m4-native selint-native"
+DEPENDS = "bzip2-native checkpolicy-native policycoreutils-native semodule-utils-native m4-native selint-native"
 
 RDEPENDS:${PN}-dev = " \
     python3-core \
